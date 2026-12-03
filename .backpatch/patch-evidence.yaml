@@ -1,0 +1,24 @@
+schema: osera-patch-evidence/0.1.0
+producer: moderne
+release: 1.13.0.1-backpatch-00001
+baseline: v1.13.0+backpatch.baseline
+fixes:
+  - cve: CVE-2026-23903
+    upstream_fix_url: https://github.com/apache/shiro/commit/3b9638b957495004599aeaf24ba8949e309f26e8
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-23903
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-shiro/commit/27a14ff
+    basis: adapted
+    artifacts:
+      - org.apache.shiro:shiro-core
+      - org.apache.shiro:shiro-web
+      - org.apache.shiro:shiro-spring
+      - org.apache.shiro:shiro-all
+    note: New in this release; ported onto 1.13.0; fixed at 1.13.0.1-backpatch-00001 (backpatch-shiro@27a14ff).
+tests:
+  commit: 27a14ff877f253ad2bd98f0c0227b40d152d121e
+  command: mvn -B -T1 -pl core,web,support/spring,all -am -Dmaven.test.failure.ignore=true clean test
+  runtime: openjdk version 1.8.0_382, Apache Maven 3.9.16
+  report: shiro-core-1.13.0.1-backpatch-00001-tests.zip
+  report_sha256: f28141dd20e3eac3dc437d321e6c68d2908fe4d9d3474f7a0362e62b923ee8f3
+  result: pass
+  note: 785 tests at the patch commit, 2 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 8.0.382 (Central's 1.13.0 jars name Build-Jdk-Spec 1.8).
