@@ -1,0 +1,22 @@
+schema: osera-patch-evidence/0.1.0
+producer: moderne
+release: 1.7.1.1-backpatch-00001
+baseline: v1.7.1+backpatch.baseline
+fixes:
+  - cve: CVE-2021-41303
+    upstream_fix_url: https://github.com/apache/shiro/commit/4a20bf0e995909d8fda58f9c0485ea9eb2d43f0e
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2021-41303
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-shiro/commit/3cf28a8
+    basis: backport
+    artifacts:
+      - org.apache.shiro:shiro-web
+      - org.apache.shiro:shiro-all
+    note: New in this release; ported onto 1.7.1; fixed at 1.7.1.1-backpatch-00001 (backpatch-shiro@3cf28a8).
+tests:
+  commit: 3cf28a870974af402708ae1db363eb2d9ec9c9a9
+  command: mvn -B -T1 -pl web,all -am -Dmaven.test.failure.ignore=true clean test
+  runtime: openjdk version 11.0.20 2023-07-18 LTS, Apache Maven 3.9.16
+  report: shiro-web-1.7.1.1-backpatch-00001-tests.zip
+  report_sha256: d34f1839235d1ceb6fe3456f6885670fbf073c0f5019ea1250ac94e2b161d194
+  result: pass
+  note: 763 tests at the patch commit, 2 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 11.0.20 (Central's 1.7.1 jars name Build-Jdk 11.0.9).
