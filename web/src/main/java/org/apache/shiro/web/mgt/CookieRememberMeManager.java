@@ -78,8 +78,10 @@ public class CookieRememberMeManager extends AbstractRememberMeManager {
      * The default name of the underlying rememberMe cookie which is {@code rememberMe}.
      */
     public static final String DEFAULT_REMEMBER_ME_COOKIE_NAME = "rememberMe";
+    public static final String REMEMBER_ME_SECURE_COOKIE_DISABLED =  "org.apache.shiro.rememberMe.secure.disabled";
 
     private Cookie cookie;
+    private boolean secureInDevMode = true;
 
     /**
      * Constructs a new {@code CookieRememberMeManager} with a default {@code rememberMe} cookie template.
@@ -87,6 +89,9 @@ public class CookieRememberMeManager extends AbstractRememberMeManager {
     public CookieRememberMeManager() {
         Cookie cookie = new SimpleCookie(DEFAULT_REMEMBER_ME_COOKIE_NAME);
         cookie.setHttpOnly(true);
+        if (!Boolean.getBoolean(REMEMBER_ME_SECURE_COOKIE_DISABLED)) {
+            cookie.setSecure(true);
+        }
         //One year should be long enough - most sites won't object to requiring a user to log in if they haven't visited
         //in a year:
         cookie.setMaxAge(Cookie.ONE_YEAR);
@@ -120,6 +125,33 @@ public class CookieRememberMeManager extends AbstractRememberMeManager {
     @SuppressWarnings({"UnusedDeclaration"})
     public void setCookie(Cookie cookie) {
         this.cookie = cookie;
+    }
+
+    /**
+     * Returns {@code true} if the rememberMe cookie should be marked as secure when the application is running in
+     * development mode.  This is a convenience method that allows users to set the rememberMe cookie as secure in
+     * production environments but not in development environments where SSL is often not used.
+     * The default value is {@code true}.
+     * @return {@code true} if the rememberMe cookie should be marked as secure when the application is running in
+     * development mode, {@code false} otherwise (the default value is {@code true}).
+     * @since 2.1.1
+     */
+    @SuppressWarnings("UnusedDeclaration")
+    public boolean isSecureInDevMode() {
+        return secureInDevMode;
+    }
+
+    /**
+     * Sets whether the rememberMe cookie should be marked as secure when the application is running in development mode.
+     * This is a convenience method that allows users to set the rememberMe cookie as secure in production environments but not
+     * in development environments where SSL is often not used.  The default value is {@code true}.
+     * @param secureInDevMode set to {@code true} if the rememberMe cookie should be marked as secure when the
+     * application is running in development mode, {@code false} otherwise (the default value is {@code true}).
+     * @since 2.1.1
+     */
+    @SuppressWarnings("UnusedDeclaration")
+    public void setSecureInDevMode(boolean secureInDevMode) {
+        this.secureInDevMode = secureInDevMode;
     }
 
     /**
