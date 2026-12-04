@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 1.10.1.1-backpatch-00005
+release: 1.10.1.1-backpatch-00006
 baseline: v1.10.1+backpatch.baseline
 fixes:
   - cve: CVE-2023-34478
@@ -49,12 +49,22 @@ fixes:
       - org.apache.shiro:shiro-web
       - org.apache.shiro:shiro-spring
       - org.apache.shiro:shiro-all
-    note: New in this release; ported onto 1.10.1; fixed at 1.10.1.1-backpatch-00005 (backpatch-shiro@a01a3da).
+    note: Carried from 1.10.1.1-backpatch-00005; ported onto 1.10.1; fixed at 1.10.1.1-backpatch-00005 (backpatch-shiro@a01a3da).
+  - cve: CVE-2026-43827
+    upstream_fix_url: https://github.com/apache/shiro/commit/92eb6fb331f96a9e75363a63f41356b601cdd065
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-43827
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-shiro/compare/40fd5ed~1...8c93c7f
+    basis: adapted
+    artifacts:
+      - org.apache.shiro:shiro-core
+      - org.apache.shiro:shiro-web
+      - org.apache.shiro:shiro-all
+    note: New in this release; ported onto 1.10.1; fixed at 1.10.1.1-backpatch-00006 (backpatch-shiro@40fd5ed..8c93c7f).
 tests:
-  commit: a01a3da5bbf47bdb600dc01833261670d0089043
+  commit: 8c93c7f4ca4367771a952d24756f6b6d273d0b36
   command: mvn -B -T1 -pl core,web,support/spring,all -am -Drat.skip=true -Dmaven.test.failure.ignore=true clean test
   runtime: openjdk version 11.0.20 2023-07-18 LTS, Apache Maven 3.9.16
-  report: shiro-core-1.10.1.1-backpatch-00005-tests.zip
-  report_sha256: 4f8acd4207030c9ad9737560fb6ad855086b0a91daecc0b31fe147475fe02aab
+  report: shiro-core-1.10.1.1-backpatch-00006-tests.zip
+  report_sha256: 5f2c980a113262cb9f2e806a71782bf90dfb87848e8869eae93bb33701b2f467
   result: pass
-  note: 788 tests at the patch commit, 2 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 11.0.20 (Central's 1.10.1 jars name Build-Jdk-Spec 11).
+  note: 789 tests at the patch commit, 2 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 11.0.20 (Central's 1.10.1 jars name Build-Jdk-Spec 11).
