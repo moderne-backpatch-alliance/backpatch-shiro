@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 1.10.1.1-backpatch-00001
+release: 1.10.1.1-backpatch-00002
 baseline: v1.10.1+backpatch.baseline
 fixes:
   - cve: CVE-2023-34478
@@ -11,12 +11,21 @@ fixes:
     artifacts:
       - org.apache.shiro:shiro-web
       - org.apache.shiro:shiro-all
-    note: New in this release; ported onto 1.10.1; fixed at 1.10.1.1-backpatch-00001 (backpatch-shiro@af93ecf).
+    note: Carried from 1.10.1.1-backpatch-00001; ported onto 1.10.1; fixed at 1.10.1.1-backpatch-00001 (backpatch-shiro@af93ecf).
+  - cve: CVE-2023-46749
+    upstream_fix_url: https://github.com/apache/shiro/commit/3b80f5c8e5a95ba31e92e4825ecc0ba3148b555a
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2023-46749
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-shiro/commit/66efe2a
+    basis: backport
+    artifacts:
+      - org.apache.shiro:shiro-web
+      - org.apache.shiro:shiro-all
+    note: New in this release; ported onto 1.10.1; fixed at 1.10.1.1-backpatch-00002 (backpatch-shiro@66efe2a).
 tests:
-  commit: af93ecf19530d8fa3166f9b3ccfb29f9022a0d14
-  command: mvn -B -T1 -pl core,web,all -am -Dmaven.test.failure.ignore=true clean test
+  commit: 66efe2a7ca98155561a32fc71b7c13dc4e1aadc9
+  command: mvn -B -T1 -pl core,web,all -am -Drat.skip=true -Dmaven.test.failure.ignore=true clean test
   runtime: openjdk version 11.0.20 2023-07-18 LTS, Apache Maven 3.9.16
-  report: shiro-web-1.10.1.1-backpatch-00001-tests.zip
-  report_sha256: de4764ca5dfcd6a4de647096d92f105d4412792cd4754d144f07ffcbe61d0c9b
+  report: shiro-web-1.10.1.1-backpatch-00002-tests.zip
+  report_sha256: e7c58af768e48058783549412b642db630c72db14a16b4e7c2eadbd343f4d0b7
   result: pass
-  note: 774 tests at the patch commit, 2 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 11.0.20 (Central's 1.10.1 jars name Build-Jdk-Spec 11).
+  note: 780 tests at the patch commit, 2 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 11.0.20 (Central's 1.10.1 jars name Build-Jdk-Spec 11).
