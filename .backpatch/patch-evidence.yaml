@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 1.13.0.1-backpatch-00002
+release: 1.13.0.1-backpatch-00003
 baseline: v1.13.0+backpatch.baseline
 fixes:
   - cve: CVE-2026-23903
@@ -22,12 +22,22 @@ fixes:
     artifacts:
       - org.apache.shiro:shiro-core
       - org.apache.shiro:shiro-all
-    note: New in this release; ported onto 1.13.0; fixed at 1.13.0.1-backpatch-00002 (backpatch-shiro@a01218b..2eeaa9c).
+    note: Carried from 1.13.0.1-backpatch-00002; ported onto 1.13.0; fixed at 1.13.0.1-backpatch-00002 (backpatch-shiro@a01218b..2eeaa9c).
+  - cve: CVE-2026-43827
+    upstream_fix_url: https://github.com/apache/shiro/commit/92eb6fb331f96a9e75363a63f41356b601cdd065
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-43827
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-shiro/compare/4cddf29~1...8dba0b5
+    basis: adapted
+    artifacts:
+      - org.apache.shiro:shiro-core
+      - org.apache.shiro:shiro-web
+      - org.apache.shiro:shiro-all
+    note: New in this release; ported onto 1.13.0; fixed at 1.13.0.1-backpatch-00003 (backpatch-shiro@4cddf29..8dba0b5).
 tests:
-  commit: 2eeaa9cabc40b6d3f4e630762e705a0f63b9ecc1
+  commit: 8dba0b5292aebfcee0fe66d7b986fe5f2648420f
   command: mvn -B -T1 -pl core,web,support/spring,all -am -Drat.skip=true -Dmaven.test.failure.ignore=true clean test
   runtime: openjdk version 1.8.0_382, Apache Maven 3.9.16
-  report: shiro-core-1.13.0.1-backpatch-00002-tests.zip
-  report_sha256: 027bd1840ea92514f98b06a545838f790ea13fdc82356076088ea451d49485a3
+  report: shiro-core-1.13.0.1-backpatch-00003-tests.zip
+  report_sha256: 2fbc3d80c68c70da910d6b9d081ff03c4b5ed5dc05b3c0de29ff2ee1c706aaa3
   result: pass
-  note: 788 tests at the patch commit, 2 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 8.0.382 (Central's 1.13.0 jars name Build-Jdk-Spec 1.8).
+  note: "789 tests at the patch commit, 2 of them skipped by the suite, 0 failed, 0 errors. Not in this report: samples/web-jakarta/src/test/java/org/apache/shiro/test/web/jakarta/WebContainerIT.java (a samples/web-jakarta integration test (failsafe, Jetty); this line builds only core, web, support/spring and all, so samples never run). Built and tested on Zulu 8.0.382 (Central's 1.13.0 jars name Build-Jdk-Spec 1.8)."
