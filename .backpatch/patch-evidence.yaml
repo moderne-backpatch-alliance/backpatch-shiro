@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 1.10.1.1-backpatch-00006
+release: 1.10.1.1-backpatch-00007
 baseline: v1.10.1+backpatch.baseline
 fixes:
   - cve: CVE-2023-34478
@@ -59,12 +59,23 @@ fixes:
       - org.apache.shiro:shiro-core
       - org.apache.shiro:shiro-web
       - org.apache.shiro:shiro-all
-    note: New in this release; ported onto 1.10.1; fixed at 1.10.1.1-backpatch-00006 (backpatch-shiro@40fd5ed..8c93c7f).
+    note: Carried from 1.10.1.1-backpatch-00006; ported onto 1.10.1; fixed at 1.10.1.1-backpatch-00006 (backpatch-shiro@40fd5ed..8c93c7f).
+  - cve: CVE-2026-43828
+    upstream_fix_url: https://github.com/apache/shiro/commit/c95a185e6ed2b4668ab25e6313717e6e1182a2b9
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-43828
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-shiro/compare/443c3a0~1...6e82a03
+    basis: adapted
+    artifacts:
+      - org.apache.shiro:shiro-core
+      - org.apache.shiro:shiro-web
+      - org.apache.shiro:shiro-spring
+      - org.apache.shiro:shiro-all
+    note: New in this release; ported onto 1.10.1; fixed at 1.10.1.1-backpatch-00007 (backpatch-shiro@443c3a0..6e82a03).
 tests:
-  commit: 8c93c7f4ca4367771a952d24756f6b6d273d0b36
+  commit: 6e82a031840ae10f08e948e1b59420c4d2cf2330
   command: mvn -B -T1 -pl core,web,support/spring,all -am -Drat.skip=true -Dmaven.test.failure.ignore=true clean test
   runtime: openjdk version 11.0.20 2023-07-18 LTS, Apache Maven 3.9.16
-  report: shiro-core-1.10.1.1-backpatch-00006-tests.zip
-  report_sha256: 5f2c980a113262cb9f2e806a71782bf90dfb87848e8869eae93bb33701b2f467
+  report: shiro-core-1.10.1.1-backpatch-00007-tests.zip
+  report_sha256: 3aa58206a636da79ecca1b23a0109bb4626b79de542ea920dbdcf23285338500
   result: pass
-  note: 789 tests at the patch commit, 2 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 11.0.20 (Central's 1.10.1 jars name Build-Jdk-Spec 11).
+  note: 794 tests at the patch commit, 2 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 11.0.20 (Central's 1.10.1 jars name Build-Jdk-Spec 11).
