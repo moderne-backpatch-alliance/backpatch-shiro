@@ -18,7 +18,16 @@
  */
 package org.apache.shiro.authc.credential;
 
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import org.apache.shiro.authc.AuthenticationInfo;
+import org.apache.shiro.authc.AuthenticationToken;
+import org.apache.shiro.authc.UsernamePasswordToken;
+import org.apache.shiro.realm.AuthenticatingRealm;
 import org.junit.Test;
 
 
@@ -30,6 +39,29 @@ public class AllowAllCredentialsMatcherTest {
     @Test
     public void testBasic() {
         assertTrue(new AllowAllCredentialsMatcher().doCredentialsMatch(null, null));
+    }
+
+    @Test
+    public void multiRealm() {
+        final List<Boolean> results = new ArrayList<Boolean>();
+        AllowAllCredentialsMatcher matcher = new AllowAllCredentialsMatcher() {
+            @Override
+            public boolean doCredentialsMatch(AuthenticationToken token, AuthenticationInfo info) {
+                boolean result = super.doCredentialsMatch(token, info);
+                results.add(result);
+                return result;
+            }
+        };
+        AuthenticatingRealm realm = new AuthenticatingRealm(matcher) {
+            @Override
+            protected AuthenticationInfo doGetAuthenticationInfo(AuthenticationToken token) {
+                return null;
+            }
+        };
+
+        realm.getAuthenticationInfo(new UsernamePasswordToken("unknown", "secret"));
+
+        assertEquals("Simulated credentials should not match", Collections.singletonList(false), results);
     }
 
 }
