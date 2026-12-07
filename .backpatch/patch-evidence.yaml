@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 1.7.1.1-backpatch-00007
+release: 1.7.1.1-backpatch-00008
 baseline: v1.7.1+backpatch.baseline
 fixes:
   - cve: CVE-2021-41303
@@ -67,12 +67,23 @@ fixes:
     artifacts:
       - org.apache.shiro:shiro-core
       - org.apache.shiro:shiro-all
-    note: New in this release; ported onto 1.7.1; fixed at 1.7.1.1-backpatch-00007 (backpatch-shiro@2b6d03e..30a46c4).
+    note: Carried from 1.7.1.1-backpatch-00007; ported onto 1.7.1; fixed at 1.7.1.1-backpatch-00007 (backpatch-shiro@2b6d03e..30a46c4).
+  - cve: CVE-2026-23903
+    upstream_fix_url: https://github.com/apache/shiro/commit/3b9638b957495004599aeaf24ba8949e309f26e8
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-23903
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-shiro/commit/cdeb18f
+    basis: adapted
+    artifacts:
+      - org.apache.shiro:shiro-core
+      - org.apache.shiro:shiro-web
+      - org.apache.shiro:shiro-spring
+      - org.apache.shiro:shiro-all
+    note: New in this release; ported onto 1.7.1; fixed at 1.7.1.1-backpatch-00008 (backpatch-shiro@cdeb18f).
 tests:
-  commit: 30a46c4d7b669d5f16bac65d029950dff39020ce
+  commit: cdeb18f82e3528115d622187414798e2bb597f18
   command: mvn -B -T1 -pl core,web,support/spring,support/guice,all -am -Drat.skip=true -Dmaven.test.failure.ignore=true clean test
   runtime: openjdk version 11.0.20 2023-07-18 LTS, Apache Maven 3.9.16
-  report: shiro-core-1.7.1.1-backpatch-00007-tests.zip
-  report_sha256: b5d10db9ffccb8ae55cf014904ecdab567df5848cd2e1dae02636aefa9118d64
+  report: shiro-core-1.7.1.1-backpatch-00008-tests.zip
+  report_sha256: 0ba86bb3a5d1ceff893952108c4fa3f633361ff1f25e0dd34deec207f9ba5063
   result: pass
-  note: 782 tests at the patch commit, 2 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 11.0.20 (Central's 1.7.1 jars name Build-Jdk 11.0.9).
+  note: 786 tests at the patch commit, 2 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 11.0.20 (Central's 1.7.1 jars name Build-Jdk 11.0.9).
