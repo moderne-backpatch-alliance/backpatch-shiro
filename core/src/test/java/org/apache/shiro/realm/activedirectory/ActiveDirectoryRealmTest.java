@@ -18,6 +18,7 @@
  */
 package org.apache.shiro.realm.activedirectory;
 
+import java.util.Optional;
 import org.apache.shiro.SecurityUtils;
 import org.apache.shiro.authc.*;
 import org.apache.shiro.authc.credential.CredentialsMatcher;
@@ -111,6 +112,10 @@ public class ActiveDirectoryRealmTest {
             credentialsMatcher = new CredentialsMatcher() {
                 public boolean doCredentialsMatch(AuthenticationToken object, AuthenticationInfo object1) {
                     return true;
+                }
+
+                public Optional<AuthenticationInfo> createSimulatedCredentials() {
+                    return Optional.of(new SimpleAuthenticationInfo(USERNAME, PASSWORD, "ad"));
                 }
             };
 
