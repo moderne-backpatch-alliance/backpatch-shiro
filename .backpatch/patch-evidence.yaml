@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 1.7.1.1-backpatch-00011
+release: 1.7.1.1-backpatch-00012
 baseline: v1.7.1+backpatch.baseline
 fixes:
   - cve: CVE-2021-41303
@@ -108,12 +108,22 @@ fixes:
     artifacts:
       - org.apache.shiro:shiro-core
       - org.apache.shiro:shiro-all
-    note: New in this release; ported onto 1.7.1; fixed at 1.7.1.1-backpatch-00011 (backpatch-shiro@9deb456..9f718f8).
+    note: Carried from 1.7.1.1-backpatch-00011; ported onto 1.7.1; fixed at 1.7.1.1-backpatch-00011 (backpatch-shiro@9deb456..9f718f8).
+  - cve: CVE-2026-56130
+    upstream_fix_url: https://github.com/apache/shiro/commit/e441ea37009a426b122c53b0120ae5879d00e354
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-56130
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-shiro/commit/8a5c1e7
+    basis: adapted
+    artifacts:
+      - org.apache.shiro:shiro-core
+      - org.apache.shiro:shiro-web
+      - org.apache.shiro:shiro-all
+    note: New in this release; ported onto 1.7.1; fixed at 1.7.1.1-backpatch-00012 (backpatch-shiro@8a5c1e7).
 tests:
-  commit: 9f718f8cfade283f75aa5d561c150fd1bb0afecb
+  commit: 8a5c1e795d9a58542e584e6842638f51d31a535c
   command: mvn -B -T1 -pl core,web,support/spring,support/guice,all -am -Drat.skip=true -Dmaven.test.failure.ignore=true clean test
   runtime: openjdk version 11.0.20 2023-07-18 LTS, Apache Maven 3.9.16
-  report: shiro-core-1.7.1.1-backpatch-00011-tests.zip
-  report_sha256: f91c905d19823905a0c56f4a9140324a17c0e094dd070a724d73b8bbb0c16ae7
+  report: shiro-core-1.7.1.1-backpatch-00012-tests.zip
+  report_sha256: 90da7bb08877351601faba65d8c5156768a14901bab5d53e74c2df4e7ec5cb28
   result: pass
-  note: 796 tests at the patch commit, 2 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 11.0.20 (Central's 1.7.1 jars name Build-Jdk 11.0.9).
+  note: 797 tests at the patch commit, 2 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 11.0.20 (Central's 1.7.1 jars name Build-Jdk 11.0.9).
