@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 1.7.1.1-backpatch-00010
+release: 1.7.1.1-backpatch-00011
 baseline: v1.7.1+backpatch.baseline
 fixes:
   - cve: CVE-2021-41303
@@ -99,12 +99,21 @@ fixes:
       - org.apache.shiro:shiro-web
       - org.apache.shiro:shiro-spring
       - org.apache.shiro:shiro-all
-    note: New in this release; ported onto 1.7.1; fixed at 1.7.1.1-backpatch-00010 (backpatch-shiro@e153420..a0d9b03).
+    note: Carried from 1.7.1.1-backpatch-00010; ported onto 1.7.1; fixed at 1.7.1.1-backpatch-00010 (backpatch-shiro@e153420..a0d9b03).
+  - cve: CVE-2026-49268
+    upstream_fix_url: https://github.com/apache/shiro/commit/9063406e70acbb90a6d1c1f3c69e01b8893bd1dd
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-49268
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-shiro/compare/9deb456~1...9f718f8
+    basis: adapted
+    artifacts:
+      - org.apache.shiro:shiro-core
+      - org.apache.shiro:shiro-all
+    note: New in this release; ported onto 1.7.1; fixed at 1.7.1.1-backpatch-00011 (backpatch-shiro@9deb456..9f718f8).
 tests:
-  commit: a0d9b03da995d6ca2771516db8bfb04824bf4fe1
+  commit: 9f718f8cfade283f75aa5d561c150fd1bb0afecb
   command: mvn -B -T1 -pl core,web,support/spring,support/guice,all -am -Drat.skip=true -Dmaven.test.failure.ignore=true clean test
   runtime: openjdk version 11.0.20 2023-07-18 LTS, Apache Maven 3.9.16
-  report: shiro-core-1.7.1.1-backpatch-00010-tests.zip
-  report_sha256: 8edacc0af1c94569969b1e5c910375deb103639259c74c7ae8932f048f0dbae5
+  report: shiro-core-1.7.1.1-backpatch-00011-tests.zip
+  report_sha256: f91c905d19823905a0c56f4a9140324a17c0e094dd070a724d73b8bbb0c16ae7
   result: pass
-  note: 792 tests at the patch commit, 2 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 11.0.20 (Central's 1.7.1 jars name Build-Jdk 11.0.9).
+  note: 796 tests at the patch commit, 2 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 11.0.20 (Central's 1.7.1 jars name Build-Jdk 11.0.9).
