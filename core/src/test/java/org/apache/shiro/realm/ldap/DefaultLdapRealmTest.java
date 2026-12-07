@@ -176,4 +176,25 @@ public class DefaultLdapRealmTest {
         String userDn = realm.getUserDn(principal);
         assertEquals(principal, userDn);
     }
+
+    @Test
+    public void testGetUserDnEscapesPrincipal() {
+        realm.setUserDnTemplate("uid={0},ou=users,dc=example,dc=com");
+        assertEquals("uid=Doe\\, John,ou=users,dc=example,dc=com", realm.getUserDn("Doe, John"));
+        assertEquals("uid=a\\+b\\=c,ou=users,dc=example,dc=com", realm.getUserDn("a+b=c"));
+    }
+
+    @Test
+    public void testGetAuthenticationInfoBindsWithEscapedUserDn() throws NamingException {
+        realm.setUserDnTemplate("uid={0},ou=users,dc=example,dc=com");
+        LdapContextFactory factory = createMock(LdapContextFactory.class);
+        realm.setContextFactory(factory);
+
+        expect(factory.getLdapContext(eq("uid=Doe\\, John,ou=users,dc=example,dc=com"), isA(Object.class)))
+                .andReturn(createNiceMock(LdapContext.class));
+        replay(factory);
+
+        realm.getAuthenticationInfo(new UsernamePasswordToken("Doe, John", "secret"));
+        verify(factory);
+    }
 }
