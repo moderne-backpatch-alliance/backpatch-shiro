@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 1.7.1.1-backpatch-00005
+release: 1.7.1.1-backpatch-00006
 baseline: v1.7.1+backpatch.baseline
 fixes:
   - cve: CVE-2021-41303
@@ -49,12 +49,21 @@ fixes:
     artifacts:
       - org.apache.shiro:shiro-web
       - org.apache.shiro:shiro-all
-    note: New in this release; ported onto 1.7.1; fixed at 1.7.1.1-backpatch-00005 (backpatch-shiro@da155cd).
+    note: Carried from 1.7.1.1-backpatch-00005; ported onto 1.7.1; fixed at 1.7.1.1-backpatch-00005 (backpatch-shiro@da155cd).
+  - cve: CVE-2023-46750
+    upstream_fix_url: https://github.com/apache/shiro/commit/d62387dc576a56a694f0353b3245a892f2f28835
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2023-46750
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-shiro/commit/e06ebd7
+    basis: backport
+    artifacts:
+      - org.apache.shiro:shiro-web
+      - org.apache.shiro:shiro-all
+    note: New in this release; ported onto 1.7.1; fixed at 1.7.1.1-backpatch-00006 (backpatch-shiro@e06ebd7).
 tests:
-  commit: da155cd29da26d676a7bf52c52b00539052162d8
+  commit: e06ebd7b527b41f5eebca8a00236eb0f719d92aa
   command: mvn -B -T1 -pl core,web,support/spring,support/guice,all -am -Drat.skip=true -Dmaven.test.failure.ignore=true clean test
   runtime: openjdk version 11.0.20 2023-07-18 LTS, Apache Maven 3.9.16
-  report: shiro-web-1.7.1.1-backpatch-00005-tests.zip
-  report_sha256: 59d5198c751425ebc5109d3db053bf8c4588c09d4a6e877eb6544f0f8d0fae4e
+  report: shiro-web-1.7.1.1-backpatch-00006-tests.zip
+  report_sha256: 5ef2de4a11c8eeabb5db3219df3c93c77f54461896554055a51ad776444ee65d
   result: pass
-  note: 778 tests at the patch commit, 2 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 11.0.20 (Central's 1.7.1 jars name Build-Jdk 11.0.9).
+  note: 779 tests at the patch commit, 2 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 11.0.20 (Central's 1.7.1 jars name Build-Jdk 11.0.9).
