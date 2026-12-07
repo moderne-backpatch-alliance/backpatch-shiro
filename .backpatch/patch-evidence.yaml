@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 1.7.1.1-backpatch-00003
+release: 1.7.1.1-backpatch-00004
 baseline: v1.7.1+backpatch.baseline
 fixes:
   - cve: CVE-2021-41303
@@ -31,12 +31,21 @@ fixes:
       - org.apache.shiro:shiro-spring
       - org.apache.shiro:shiro-guice
       - org.apache.shiro:shiro-all
-    note: New in this release; ported onto 1.7.1; fixed at 1.7.1.1-backpatch-00003 (backpatch-shiro@80f7327).
+    note: Carried from 1.7.1.1-backpatch-00003; ported onto 1.7.1; fixed at 1.7.1.1-backpatch-00003 (backpatch-shiro@80f7327).
+  - cve: CVE-2023-34478
+    upstream_fix_url: https://github.com/apache/shiro/commit/c3ede3f94efb442acb0795714a022c2c121d1da0
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2023-34478
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-shiro/commit/ec72bfe
+    basis: backport
+    artifacts:
+      - org.apache.shiro:shiro-web
+      - org.apache.shiro:shiro-all
+    note: New in this release; ported onto 1.7.1; fixed at 1.7.1.1-backpatch-00004 (backpatch-shiro@ec72bfe).
 tests:
-  commit: 80f73273583df302d8deac1670174dc1f423eeb9
+  commit: ec72bfe4ec5aa5a9a83c01c1c3e7af3978ada605
   command: mvn -B -T1 -pl core,web,support/spring,support/guice,all -am -Drat.skip=true -Dmaven.test.failure.ignore=true clean test
   runtime: openjdk version 11.0.20 2023-07-18 LTS, Apache Maven 3.9.16
-  report: shiro-web-1.7.1.1-backpatch-00003-tests.zip
-  report_sha256: 9ce83c0b9a54fac4d5db4629c0a19b3cb34de4244ddb34115eb1718adcc3c68e
+  report: shiro-web-1.7.1.1-backpatch-00004-tests.zip
+  report_sha256: 512e8adad31faa21a10200bbcd0ac4c1c4016c109da8f7d098ac60db48ac2ceb
   result: pass
-  note: 770 tests at the patch commit, 2 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 11.0.20 (Central's 1.7.1 jars name Build-Jdk 11.0.9).
+  note: 772 tests at the patch commit, 2 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 11.0.20 (Central's 1.7.1 jars name Build-Jdk 11.0.9).
