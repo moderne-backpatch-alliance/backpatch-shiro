@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 1.10.1.1-backpatch-00008
+release: 1.10.1.1-backpatch-00009
 baseline: v1.10.1+backpatch.baseline
 fixes:
   - cve: CVE-2023-34478
@@ -79,12 +79,22 @@ fixes:
     artifacts:
       - org.apache.shiro:shiro-core
       - org.apache.shiro:shiro-all
-    note: New in this release; ported onto 1.10.1; fixed at 1.10.1.1-backpatch-00008 (backpatch-shiro@a143a85..31071ff).
+    note: Carried from 1.10.1.1-backpatch-00008; ported onto 1.10.1; fixed at 1.10.1.1-backpatch-00008 (backpatch-shiro@a143a85..31071ff).
+  - cve: CVE-2026-56130
+    upstream_fix_url: https://github.com/apache/shiro/commit/e441ea37009a426b122c53b0120ae5879d00e354
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-56130
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-shiro/commit/c1a2aba
+    basis: adapted
+    artifacts:
+      - org.apache.shiro:shiro-core
+      - org.apache.shiro:shiro-web
+      - org.apache.shiro:shiro-all
+    note: New in this release; ported onto 1.10.1; fixed at 1.10.1.1-backpatch-00009 (backpatch-shiro@c1a2aba).
 tests:
-  commit: 31071ff7c45b36ff765cadc041bd8e6872aebf71
+  commit: c1a2abad0735d1455d5e8a551edbab3a802a0341
   command: mvn -B -T1 -pl core,web,support/spring,all -am -Drat.skip=true -Dmaven.test.failure.ignore=true clean test
   runtime: openjdk version 11.0.20 2023-07-18 LTS, Apache Maven 3.9.16
-  report: shiro-core-1.10.1.1-backpatch-00008-tests.zip
-  report_sha256: 6bc007297d527decfa8b085cf278992c7778e282b9db767850dafe8761b865ee
+  report: shiro-core-1.10.1.1-backpatch-00009-tests.zip
+  report_sha256: 4331b2c8cee62b11478ade77423e55bb70397130604c4eb426bee548ca511851
   result: pass
-  note: 798 tests at the patch commit, 2 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 11.0.20 (Central's 1.10.1 jars name Build-Jdk-Spec 11).
+  note: 799 tests at the patch commit, 2 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 11.0.20 (Central's 1.10.1 jars name Build-Jdk-Spec 11).
