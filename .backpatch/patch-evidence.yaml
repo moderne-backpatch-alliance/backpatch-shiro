@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 1.4.2.1-backpatch-00003
+release: 1.4.2.1-backpatch-00004
 baseline: v1.4.2+backpatch.baseline
 fixes:
   - cve: CVE-2020-1957
@@ -27,12 +27,20 @@ fixes:
     basis: adapted
     artifacts:
       - org.apache.shiro:shiro-web
-    note: New in this release; ported onto 1.4.2; fixed at 1.4.2.1-backpatch-00003 (backpatch-shiro@9ab85c3).
+    note: Carried from 1.4.2.1-backpatch-00003; ported onto 1.4.2; fixed at 1.4.2.1-backpatch-00003 (backpatch-shiro@9ab85c3).
+  - cve: CVE-2020-11989
+    upstream_fix_url: https://github.com/apache/shiro/pull/211
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2020-11989
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-shiro/compare/a77b3bd~1...1d2329f
+    basis: backport
+    artifacts:
+      - org.apache.shiro:shiro-web
+    note: New in this release; ported onto 1.4.2; fixed at 1.4.2.1-backpatch-00004 (backpatch-shiro@a77b3bd..1d2329f).
 tests:
-  commit: 9ab85c33c700f4fcdb4de8a66a8d3c2ec6ff0def
+  commit: 1d2329f3ec1eb903b9bd89196e750465f63a70b6
   command: mvn -B -T1 -pl core,web -am -Dmaven.test.failure.ignore=true clean test
   runtime: openjdk version 1.8.0_382, Apache Maven 3.9.16
-  report: shiro-web-1.4.2.1-backpatch-00003-tests.zip
-  report_sha256: 23ba13596cc2fa3a881853b9059641d9bc0303c2044d44b0b6dc26d8a4f01e85
+  report: shiro-web-1.4.2.1-backpatch-00004-tests.zip
+  report_sha256: 96e81da5282e136b75ca12b939eece9fc1d544767f6c2280e59f356711dab17d
   result: pass
-  note: 575 tests at the patch commit, 0 of them skipped by the suite, 0 failed, 0 errors.
+  note: 582 tests at the patch commit, 0 of them skipped by the suite, 0 failed, 0 errors.
