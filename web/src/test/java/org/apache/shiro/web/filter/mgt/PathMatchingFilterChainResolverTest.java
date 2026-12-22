@@ -242,4 +242,26 @@ public class PathMatchingFilterChainResolverTest extends WebTest {
         assertNotNull(resolved);
         verify(request);
     }
+
+    /**
+     * Verifies that path traversal above root (where normalize returns null)
+     * throws IllegalStateException from getPathWithinApplication.
+     */
+    @Test(expected = IllegalStateException.class)
+    public void testPathTraversalAboveRootThrowsException() {
+        HttpServletRequest request = createNiceMock(HttpServletRequest.class);
+        HttpServletResponse response = createNiceMock(HttpServletResponse.class);
+        FilterChain chain = createNiceMock(FilterChain.class);
+
+        // Create at least one chain so the resolver doesn't short-circuit.
+        resolver.getFilterChainManager().createChain("/public", "anon");
+
+        // Path that normalizes to null (above root)
+        expect(request.getServletPath()).andReturn("/").anyTimes();
+        expect(request.getPathInfo()).andReturn("../").anyTimes();
+        replay(request);
+
+        // getPathWithinApplication throws IllegalStateException when normalize() returns null.
+        resolver.getChain(request, response, chain);
+    }
 }
